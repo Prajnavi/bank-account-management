@@ -22,17 +22,17 @@ class Bank:
         
 
     def deposit(self, amount):
-        if self.check_pin():
-            try : 
-                if amount<=0:
-                    raise ValueError("Deposit amount should be positive (more than 0)..")
+        try : 
+            if amount<=0:
+                raise ValueError("Deposit amount should be positive (more than 0)..")
+            if self.check_pin():
                 self.balance+=amount
                 print(f"{amount} has been deposited.")
                 print(f"After deposit balance is : {self.balance}")
-            except ValueError as e:
-                print("ERROR : ", e)
-            except TypeError:
-                print("ERROR : Please enter the amount in number format...")
+        except ValueError as e:
+            print("ERROR : ", e)
+        except TypeError:
+            print("ERROR : Please enter the amount in number format...")
 
     def withdraw(self, amount):
         try: 
