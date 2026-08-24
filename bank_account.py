@@ -35,19 +35,19 @@ class Bank:
                 print("ERROR : Please enter the amount in number format...")
 
     def withdraw(self, amount):
-        if self.check_pin():
-            try: 
-                if amount<=0:
-                    raise ValueError("Withdraw amount should be greater than ZERO...")
-                if amount>self.balance:
-                    raise ValueError(f"Insufficient balance. Your current balance is {self.balance}")
+        try: 
+            if amount<=0:
+                raise ValueError("Withdraw amount should be greater than ZERO...")
+            if amount>self.balance:
+                raise ValueError(f"Insufficient balance. Your current balance is {self.balance}")
+            if self.check_pin():
                 self.balance-=amount
                 print(f"{amount} withdrawn successfully")
                 print(f"Your current bank balance is : {self.balance}")
-            except ValueError as e:
-                print("ERROR : ", e)
-            except TypeError:
-                print("ERROR : Please enter the amount in number format...")
+        except ValueError as e:
+            print("ERROR : ", e)
+        except TypeError:
+            print("ERROR : Please enter the amount in number format...")
 
     def display(self):
         if self.check_pin():
